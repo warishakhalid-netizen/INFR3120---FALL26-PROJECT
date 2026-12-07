@@ -140,5 +140,47 @@ router.post('/api', async (req, res) => {
     }
 });
 
+//Update Operation
+router.put('/api/:id', requireLogin, async (req, res) => {
+    try {
+        if (!req.body.url?.trim() || !req.body.lurecategory?.trim()) {
+            return res.status(400).json({ error: 'Required fields are missing' });
+        }
+
+        const report = await Report.findByIdAndUpdate(
+            req.params.id,
+            {
+                url: req.body.url,
+                lurecategory: req.body.lurecategory,
+                description: req.body.description
+            },
+            { new: true, runValidators: true }
+        );
+
+        if (!report) {
+            return res.status(404).json({ error: 'Report not found' });
+        }
+
+        res.json(report);
+    } catch (err) {
+        res.status(400).json({ error: 'Error updating report' });
+    }
+});
+
+//Delete Operation
+
+router.delete('/api/:id', requireLogin, async (req, res) => {
+    try {
+        const report = await Report.findByIdAndDelete(req.params.id);
+
+        if (!report) {
+            return res.status(404).json({ error: 'Report not found' });
+        }
+
+        res.json({ message: 'Report deleted successfully' });
+    } catch (err) {
+        res.status(400).json({ error: 'Error deleting report' });
+    }
+});
 
 module.exports = router;

@@ -14,6 +14,7 @@
                     <th>Description</th>
                     <th>Risk Status</th>
                     <th>Submission Date</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -24,13 +25,52 @@
                         <td>{{ report.description }}</td>
                         <td>{{ report.riskstatus }}</td>
                         <td>{{ report.submissiondate | date:'medium' }}</td>
+
+                        <td>
+                            <button class="edit-btn" (click)="editReport(report)">Edit </button>
+                            <button class="delete-btn" (click)="deleteReport(report._id!)"> Delete </button>
+                        </td>
                     </tr>
                 } @empty {
                     <tr>
-                        <td colspan="5">No reports found.</td>
+                        <td colspan="6">No reports found.</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 </div>
+
+@if (editingReport; as report) {
+    <div class="edit-card">
+        <h2>Edit Report</h2>
+
+        <form (ngSubmit)="saveReport()">
+            <label>URL</label>
+            <input type="url" name="url"
+                   [(ngModel)]="report.url" required>
+
+            <label>Category</label>
+            <select name="category"
+                    [(ngModel)]="report.lurecategory" required>
+                <option>Fake MFA Reset</option>
+                <option>Package Delivery</option>
+                <option>Fake Login</option>
+                <option>Account Verification</option>
+                <option>Banking</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description"
+                      [(ngModel)]="report.description">
+            </textarea>
+
+            <button class="edit-btn" type="submit">Save</button>
+
+            <button type="button" (click)="cancelEdit()">
+                Cancel
+            </button>
+        </form>
+    </div>
+}

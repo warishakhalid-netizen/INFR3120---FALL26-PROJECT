@@ -24,4 +24,14 @@ export class Report {
     addReport(report: ReportRecord) {
         return this.http.post<ReportRecord>(this.apiUrl, report);
     }
+
+    updateReport(id: string, report: ReportRecord) {
+        return this.http.put<ReportRecord>(
+            `${this.apiUrl}/${id}`, report
+        );
+    }
+
+    deleteReport(id: string) {
+        return this.http.delete(`${this.apiUrl}/${id}`);
+    }
 }
