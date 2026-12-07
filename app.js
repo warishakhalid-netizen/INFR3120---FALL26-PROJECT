@@ -1,3 +1,11 @@
+const passport = require('passport');
+const session = require('express-session');
+const User = require('./models/user');
+
+const LocalStrategy = require('passport-local').Strategy;
+const flash = require('connect-flash');
+
+
 let createError = require('http-errors');
 let express = require('express');
 let path = require('path');
@@ -32,6 +40,27 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'node_modules')));
 
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    saveUninitialized: false,
+    resave: false
+}));
+
+app.use(flash());
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+passport.use(User.createStrategy());
+
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
+
+app.use((req, res, next) => {
+    res.locals.user = req.user || null;
+    next();
+});
 
 
 app.use('/', indexRouter);
