@@ -6,6 +6,16 @@ let mongoose = require('mongoose');
 // Connecting router with the model
 let Report = require('../models/Report');
 
+function requireLogin(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+
+    return res.status(401).json({
+        error: 'Please log in first.'
+    });
+}
+
 /* Read operation to display URLs submitted prior */
 router.get('/', async(req, res, next) => {
 
