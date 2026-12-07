@@ -2,6 +2,8 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Report, ReportRecord } from '../../services/report';
+import { Auth } from '../../services/auth';
+
 
 @Component({
     selector: 'app-reports',
@@ -11,6 +13,7 @@ import { Report, ReportRecord } from '../../services/report';
 })
 export class Reports implements OnInit {
     private reportService = inject(Report);
+    auth = inject(Auth);
 
     reports = signal<ReportRecord[]>([]);
     message = signal('');

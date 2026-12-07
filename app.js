@@ -1,9 +1,10 @@
-const passport = require('passport');
-const session = require('express-session');
-const User = require('./models/user');
+require ('dotenv').config();
+let passport = require('passport');
+let session = require('express-session');
+let User = require('./models/user');
 
-const LocalStrategy = require('passport-local').Strategy;
-const flash = require('connect-flash');
+let LocalStrategy = require('passport-local').Strategy;
+let flash = require('connect-flash');
 
 
 let createError = require('http-errors');
@@ -19,7 +20,7 @@ let reportsRouter = require('./routes/report');
 
 let app = express();
 
-//Moongose connection
+//Mongoose connection
 const mongoose = require('mongoose');
 let DB = require('./config/db');
 mongoose.connect(DB.URI);
@@ -61,7 +62,6 @@ app.use((req, res, next) => {
     res.locals.user = req.user || null;
     next();
 });
-
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);

@@ -7,6 +7,16 @@
            [routerLinkActiveOptions]="{exact: true}">
             Dashboard
         </a>
+        @if (auth.authenticated()) {
+    <button class="btn btn-outline-light" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+} @else {
+    <a class="nav-link" routerLink="/login">
+        <i class="fas fa-sign-in-alt"></i> Login
+    </a>
+}
+
 
         <a routerLink="/reports"
            routerLinkActive="active">

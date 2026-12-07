@@ -1,0 +1,15 @@
+.container {
+    min-height: 65vh;
+}
+
+.card {
+    border: 1px solid #ddd;
+}
+
+.input-group-text {
+    width: 45px;
+    justify-content: center;
+}
+
+
+

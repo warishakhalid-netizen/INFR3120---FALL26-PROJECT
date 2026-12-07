@@ -1,0 +1,73 @@
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-3">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </h3>
+
+                    <p class="text-muted">
+                        Login to your LinkHop account.
+                    </p>
+
+                    <form (ngSubmit)="login()">
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">
+                                Username
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" id="username"
+                                    class="form-control"
+                                    name="username"
+                                    [(ngModel)]="username"
+                                    autocomplete="username" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                Password
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" id="password"
+                                    class="form-control"
+                                    name="password"
+                                    [(ngModel)]="password"
+                                    autocomplete="current-password" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Login
+                        </button>
+
+                    </form>
+
+                    @if (message()) {
+                        <div class="alert alert-danger mt-3">
+                            {{ message() }}
+                        </div>
+                    }
+
+                    <hr>
+
+                    <p class="text-center mb-0">
+                        Don't have an account?
+                        <a routerLink="/register">Register</a>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
