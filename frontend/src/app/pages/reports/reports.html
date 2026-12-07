@@ -1,0 +1,36 @@
+<div class="reports-container">
+    <h1>Suspicious URL Reports</h1>
+    <p>View and manage submitted URL reports.</p>
+
+    <p>{{ message() }}</p>
+    <p>Total Reports: {{ reports().length }}</p>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Risk Status</th>
+                    <th>Submission Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (report of reports(); track report._id) {
+                    <tr>
+                        <td>{{ report.url }}</td>
+                        <td>{{ report.lurecategory }}</td>
+                        <td>{{ report.description }}</td>
+                        <td>{{ report.riskstatus }}</td>
+                        <td>{{ report.submissiondate | date:'medium' }}</td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="5">No reports found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

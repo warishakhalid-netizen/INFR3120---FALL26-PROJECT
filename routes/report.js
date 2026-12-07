@@ -104,4 +104,31 @@ router.get('/view', async (req, res, next) => {
         });
     }
 });
+
+router.get('/api', async (req, res) => {
+    try {
+        const reports = await Report.find();
+        res.json(reports);
+    } catch (err) {
+        res.status(500).json({ error: 'Error retrieving reports' });
+    }
+});
+
+router.post('/api', async (req, res) => {
+    try {
+        const newReport = await Report.create({
+            url: req.body.url,
+            lurecategory: req.body.lurecategory,
+            description: req.body.description,
+            riskstatus: 'Pending',
+            submissiondate: new Date()
+        });
+
+        res.status(201).json(newReport);
+    } catch (err) {
+        res.status(400).json({ error: 'Error saving report' });
+    }
+});
+
+
 module.exports = router;

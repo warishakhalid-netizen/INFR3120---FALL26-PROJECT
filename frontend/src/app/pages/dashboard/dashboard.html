@@ -1,0 +1,42 @@
+<div class="dashboard">
+    <h1>LinkHop Dashboard</h1>
+    <p>Investigate suspicious URLs and identify potential security risks.</p>
+
+    <div class="form-card">
+        <h2>Submit a Suspicious URL</h2>
+
+        <form (ngSubmit)="submitReport()">
+
+            <label>Suspicious URL</label>
+            <input type="url"
+                   name="url"
+                   [(ngModel)]="url"
+                   placeholder="https://example.com"
+                   required>
+
+            <label>Lure Category</label>
+            <select name="category"
+                    [(ngModel)]="category"
+                    required>
+                <option value="">Select a category</option>
+                <option>Fake MFA Reset</option>
+                <option>Package Delivery</option>
+                <option>Fake Login</option>
+                <option>Account Verification</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description"
+                      [(ngModel)]="description"
+                      placeholder="Describe the suspicious link"
+                      rows="4"></textarea>
+
+            <button type="submit">Submit Report</button>
+
+            <p>{{ message }}</p>
+
+        </form>
+    </div>
+</div>
+
