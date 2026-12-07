@@ -179,6 +179,7 @@ router.delete('/api/:id', requireLogin, async (req, res) => {
 
         res.json({ message: 'Report deleted successfully' });
     } catch (err) {
+        console.error(err);
         res.status(400).json({ error: 'Error deleting report' });
     }
 });

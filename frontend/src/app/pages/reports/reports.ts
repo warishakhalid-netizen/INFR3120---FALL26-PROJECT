@@ -62,8 +62,10 @@ export class Reports implements OnInit {
                 this.loadReports();
             },
             error: (err) => {
-                this.message.set(err.error?.error || 'Delete failed.');
+                console.error(err);
+                alert(err.status + ': ' + (err.error?.error || err.message));
             }
+            
         });
-    }
+}
 }

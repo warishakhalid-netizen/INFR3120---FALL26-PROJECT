@@ -79,6 +79,7 @@ tr:hover td {
     border-radius: 5px;
 }
 
+
 table {
     min-width: 900px;
 }
@@ -91,5 +92,38 @@ table {
 td:nth-child(4),
 td:last-child {
     white-space: nowrap;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay .edit-card {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px #00000030;
+}
+
+.edit-card button[type="button"] {
+    background-color: #e5e7eb;
+    color: #333;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 4px;
 }
 

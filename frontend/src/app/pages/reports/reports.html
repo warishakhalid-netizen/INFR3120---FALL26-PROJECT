@@ -28,7 +28,9 @@
 
                         <td>
                             <button class="edit-btn" (click)="editReport(report)">Edit </button>
-                            <button class="delete-btn" (click)="deleteReport(report._id!)"> Delete </button>
+                            <button type="button" class="delete-btn" (click)="deleteReport(report._id!)">
+                                Delete
+                            </button>
                         </td>
                     </tr>
                 } @empty {
@@ -42,7 +44,8 @@
 </div>
 
 @if (editingReport; as report) {
-    <div class="edit-card">
+    <div class="modal-overlay">
+        <div class="edit-card">
         <h2>Edit Report</h2>
 
         <form (ngSubmit)="saveReport()">
@@ -72,5 +75,7 @@
                 Cancel
             </button>
         </form>
+        </div>
     </div>
 }
+
