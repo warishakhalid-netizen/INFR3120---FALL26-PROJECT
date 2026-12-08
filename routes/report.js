@@ -6,6 +6,43 @@ let mongoose = require('mongoose');
 // Connecting router with the model
 let Report = require('../models/Report');
 
+// Basic URL risk assessment based on warning signs
+function assessRisk(url) {
+    let score = 0;
+
+    try {
+        const parsed = new URL(url);
+
+        // Checks for an unencrypted connection
+        if (parsed.protocol === 'http:') {
+            score += 30;
+        }
+
+        // Checks for potentially suspicious keywords
+        if (/login|verify|password|urgent|account/i.test(url)) {
+            score += 30;
+        }
+
+        // Checks for unusually long URLs
+        if (url.length > 75) {
+            score += 20;
+        }
+
+        if (score >= 60) {
+            return `High Risk (${score}/100)`;
+        }
+
+        if (score >= 30) {
+            return `Medium Risk (${score}/100)`;
+        }
+
+        return `Low Risk (${score}/100)`;
+
+    } catch (error) {
+        return 'Invalid URL';
+    }
+}
+
 //Check if the user is logged in before allowing changes
 function requireLogin(req, res, next) {
     if (req.isAuthenticated()) {
@@ -75,7 +112,7 @@ router.post('/add', async(req, res, next) => {
             "url": req.body.url,
             "lurecategory": req.body.lurecategory,
             "description": req.body.description,
-            "riskstatus": "Pending",
+            riskstatus: assessRisk(req.body.url),
             "submissiondate": new Date()
 
         });
@@ -135,7 +172,7 @@ router.post('/api', async (req, res) => {
             url: req.body.url,
             lurecategory: req.body.lurecategory,
             description: req.body.description,
-            riskstatus: 'Pending',
+            "riskstatus": assessRisk(req.body.url),
             submissiondate: new Date()
         });
 
@@ -158,9 +195,10 @@ router.put('/api/:id', requireLogin, async (req, res) => {
         const report = await Report.findByIdAndUpdate(
             req.params.id,
             {
-                url: req.body.url,
-                lurecategory: req.body.lurecategory,
-                description: req.body.description
+                    url: req.body.url,
+                    lurecategory: req.body.lurecategory,
+                    description: req.body.description,
+                    riskstatus: assessRisk(req.body.url)
             },
             { new: true, runValidators: true }
         );
