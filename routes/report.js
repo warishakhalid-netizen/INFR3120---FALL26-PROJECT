@@ -6,6 +6,7 @@ let mongoose = require('mongoose');
 // Connecting router with the model
 let Report = require('../models/Report');
 
+//Check if the user is logged in before allowing changes
 function requireLogin(req, res, next) {
     if (req.isAuthenticated()) {
         return next();
@@ -81,6 +82,7 @@ router.post('/add', async(req, res, next) => {
 
         await Report.create(newReport);
 
+        // Redirects the user to the reports page after saving
         res.redirect('/reports');
 
     }
@@ -96,6 +98,7 @@ router.post('/add', async(req, res, next) => {
 
 });
 
+// Retrieves saved reports and displays them using EJS
 router.get('/view', async (req, res, next) => {
     try {
         const ReportList = await Report.find();
@@ -115,6 +118,7 @@ router.get('/view', async (req, res, next) => {
     }
 });
 
+// READ: Sends all saved reports to Angular in JSON format
 router.get('/api', async (req, res) => {
     try {
         const reports = await Report.find();
@@ -124,6 +128,7 @@ router.get('/api', async (req, res) => {
     }
 });
 
+// CREATE: Saves a new report submitted from Angular
 router.post('/api', async (req, res) => {
     try {
         const newReport = await Report.create({
@@ -134,19 +139,22 @@ router.post('/api', async (req, res) => {
             submissiondate: new Date()
         });
 
+        // Confirms that the report was successfully created
         res.status(201).json(newReport);
     } catch (err) {
         res.status(400).json({ error: 'Error saving report' });
     }
 });
 
-//Update Operation
+// UPDATE: Only logged-in users can edit reports
 router.put('/api/:id', requireLogin, async (req, res) => {
     try {
+        // Checks that the required fields are not empty
         if (!req.body.url?.trim() || !req.body.lurecategory?.trim()) {
             return res.status(400).json({ error: 'Required fields are missing' });
         }
 
+        // Finds the report by its ID and updates its information
         const report = await Report.findByIdAndUpdate(
             req.params.id,
             {
@@ -157,26 +165,28 @@ router.put('/api/:id', requireLogin, async (req, res) => {
             { new: true, runValidators: true }
         );
 
+        // Returns an error if the report does not exist
         if (!report) {
             return res.status(404).json({ error: 'Report not found' });
         }
-
+        // Sends the updated report back to Angular
         res.json(report);
     } catch (err) {
         res.status(400).json({ error: 'Error updating report' });
     }
 });
 
-//Delete Operation
+//Delete Operation: Only logged-in users can delete reports
 
 router.delete('/api/:id', requireLogin, async (req, res) => {
     try {
+        // Finds and deletes the report using its ID
         const report = await Report.findByIdAndDelete(req.params.id);
 
         if (!report) {
             return res.status(404).json({ error: 'Report not found' });
         }
-
+        // Confirms that the report was deleted
         res.json({ message: 'Report deleted successfully' });
     } catch (err) {
         console.error(err);
@@ -184,4 +194,5 @@ router.delete('/api/:id', requireLogin, async (req, res) => {
     }
 });
 
+// Exports the router so it can be used in app.js
 module.exports = router;
