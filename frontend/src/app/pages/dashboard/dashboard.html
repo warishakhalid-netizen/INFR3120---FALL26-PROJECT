@@ -34,7 +34,14 @@
 
             <button type="submit">Submit Report</button>
 
-            <p>{{ message }}</p>
+            @if (message()) {
+                <div class="alert mt-3"
+                [class.alert-success]="success()"
+                [class.alert-danger]="!success()"
+                role="alert">
+                {{ message() }}
+    </div>
+}
 
         </form>
     </div>
